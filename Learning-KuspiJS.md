@@ -39,6 +39,28 @@ Kuspi(function ( k ) {
 });
 ```
 
+## Render / Rendre
+
+To render a scene, use the function `myVar.renderer([entities|containers]);`.
+
+Pour rendre une scene, utilise la méthode `maVar.render([entités|conteneurs]);`.
+
+```javascript
+Kuspi(function ( k ) {
+    k.setView();
+    function setup () {
+        entity = new k.Entity('myEntity');
+        entity2 = new k.Entity('myEntity2');
+    }
+    function update () {
+        // If you want to render only one element or container / Si vous voulez rendre seulement un élément ou conteneur
+        k.renderer(entity);
+        // Use this if you want to render multiple elements or containers / Si vous voulez rendre plus d'un éléments ou conteneurs
+        k.renderer([entity, entity2]);
+    }
+});
+```
+
 ## Entities / Entités
 
 Entities are one of the main components of KuspiJS. You can add texture or animate them very easily. Collisions and Gravity can also be calculated by the library.
@@ -50,7 +72,9 @@ Create a new Entity / Créer une nouvelle Entité
 ```javascript
 Kuspi(function ( k ) {
     k.setView();
-    entity = new k.Entity();
+    function setup () {
+        entity = new k.Entity();
+    }
 });
 ```
 
@@ -59,16 +83,18 @@ You can also add some parameters to define it. / Vous pouvez aussi ajouter certa
 ```javascript
 Kuspi(function ( k ) {
     k.setView();
-    entity = new k.Entity('myEntityName', {
-        pos: k.vector(0, 0),
-        width:30,
-        height:30,
-        anchor:k.vector(0, 0),
-        degree:0,             // You can also define radian / Vous pouvez aussi définir radian
-        radian:0,             // If you prefer use radian insted of degree / Si vous préférez utiliser les radians plutôt que les degrées
-        gravity:true,
-        collision:true
-    });
+    function setup () {
+        entity = new k.Entity('myEntityName', {
+            pos: k.vector(0, 0),
+            width:30,
+            height:30,
+            anchor:k.vector(0, 0),
+            degree:0,             // You can also define radian / Vous pouvez aussi définir radian
+            radian:0,             // If you prefer use radian insted of degree / Si vous préférez utiliser les radians plutôt que les degrées
+            gravity:true,
+            collision:true
+        });
+    }
 });
 ```
 
@@ -79,8 +105,10 @@ Vous pouvez ajouter une animation ou une texture avec la méthode `<Entity>.anim
 ```javascript
 Kuspi(function ( k ) {
     k.setView();
-    entity = new k.Entity('myEntityName');
-    entity.anim('texture:animaton', 8);
+    function setup () {
+        entity = new k.Entity('myEntityName');
+        entity.anim('texture:animaton', 8);
+    }
 });
 ```
 
@@ -95,7 +123,9 @@ Create a new Container / Créer un nouveau Conteneur
 ```javascript
 Kuspi(function ( k ) {
     k.setView();
-    container = new k.Container();
+    function setup () {
+        container = new k.Container();
+    }
 });
 ```
 
@@ -106,10 +136,67 @@ Vous pouvez ajouter une Entité très facilement avec la méthode `<Conteneur>.a
 ```javascript
 Kuspi(function ( k ) {
     k.setView();
-    container = new k.Container();
-    entity = new k.Entity();
+    function setup () {
+        container = new k.Container();
+        entity = new k.Entity();
 
-    container.append(entity);
+        container.append(entity);
+    }
+});
+```
+
+## Texture
+
+With this function, you can add and load and manage your textures. You can also create animation very easily with a single image / sprites.
+
+Avec cette fonction, vous pouvez ajouter, charger et gerer vos textures. Vous pouvez aussi créer des animations très facilement avec un seul image / sprites.
+
+Load a texture and create sprites / Charger une texture et créer des sprites
+
+```javascript
+Kuspi(function ( k ) {
+    k.setView();
+    function setup () {
+        entity = new k.Entity();
+    }
+    
+    new kuspi.Texture({
+        name:'myTexture',
+        src:'./v1/img/img.png',
+        sprites:{
+            s1:{ pos:KUSPI.vector(0, 0), height:200, width:200 },
+            s2:{ pos:KUSPI.vector(200, 0), height:200, width:200 },
+            s3:{ pos:KUSPI.vector(400, 0), height:200, width:200 },
+            s4:{ pos:KUSPI.vector(600, 0), height:200, width:200 }
+        },
+        anim:{ myAnimation:['s1', 's2', 's3', 's4'] }
+    });
+});
+```
+
+Use a texture is very simple. We have to use the `.anim('name:animation', fps)` function on an entity to add the texture to the Entity.
+
+Utilisé une texture est très simple. Nous avons a utilisé la méthode `.anim('nom:animation', fps)` sur une entité pour ajouter la texture à celle-ci.
+
+```javascript
+Kuspi(function ( k ) {
+    k.setView();
+    function setup () {
+        entity = new k.Entity();
+        entity.anim('myTexture:myAnimation', 4);
+    }
+    
+    new kuspi.Texture({
+        name:'myTexture',
+        src:'./v1/img/img.png',
+        sprites:{
+            s1:{ pos:KUSPI.vector(0, 0), height:200, width:200 },
+            s2:{ pos:KUSPI.vector(200, 0), height:200, width:200 },
+            s3:{ pos:KUSPI.vector(400, 0), height:200, width:200 },
+            s4:{ pos:KUSPI.vector(600, 0), height:200, width:200 }
+        },
+        anim:{ myAnimation:['s1', 's2', 's3', 's4'] }
+    });
 });
 ```
 
@@ -128,7 +215,7 @@ Kuspi(function ( k ) {
     var vec = k.vector(1, 1); // => x:1, y:1
     vec.add(2, 3.5);  // => x:3, y:4.5
     vec.sub(1, 0.5);  // => x:2, y:4
-    vec.mult(2, 2);   // => x:2, y:1
+    vec.mult(2, 2);   // => x:2, y:1
     vec.div(2, 2);    // => x:1, y:0.5
 });
 ```
