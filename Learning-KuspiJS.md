@@ -112,9 +112,17 @@ Kuspi(function ( k ) {
 });
 ```
 
+You can detect some actions with the `<Entity>.on(action, callback())` function.
+
+Name / Nom            | Example / Exemple                     | Description
+--------------------- | ------------------------------------- | -----------------
+click or mousedown    | `<Entity>.on('click', callback)`      | Fired when the mouse is pressed
+mousemove             | `<Entity>.on('mousemove', callback)`  | Fired when the mouse is moving over the Entity
+animationend          | `<Entity>.on('animationed', callback)`| Fired when the last sprite of the animation appeared
+
 ## Containers / Conteneurs
 
-Containers are also a main component of KuspiJS. They can store Entities and render them very easly.
+Containers are also a main component of KuspiJS. They can store Entities and render them very easily.
 
 Les Conteneurs sont aussi des éléments importants de KuspiJS. Ils peuvent stocker des Entités et les rendrent très simplement.
 
