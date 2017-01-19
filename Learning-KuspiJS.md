@@ -228,6 +228,20 @@ Kuspi(function ( k ) {
 });
 ```
 
+### Random
+
+Return a value between the 2 specified
+
+Retourne une valeur entre les 2 spécifié
+
+Usage / Utilisation
+
+```javascript
+Kuspi(function ( k ) {
+    var random = k.random(0, 5); // => Return a number between 0 and 5 / Retourne un chiffre entre 0 et 5
+});
+```
+
 ### Inputs / Entrées
 
 Return `true` if the asked input is triggered / Retourne `true` si l'entrée demandé est déclanché
