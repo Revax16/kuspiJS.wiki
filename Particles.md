@@ -1,6 +1,7 @@
 ## Particles / Particules
 
 KuspiJS include a particle system. You can use simply by creating a particle emitter via `new myVar.particleEmitter(name, arg)`.
+
 KuspiJS possède un Système de Particule. Vous pouvez l'utiliser simplement en créant un émetteur de particule via `new maVar.particleEmitter(nom, arg)`.
 
 Parameters / Paramètres
@@ -13,7 +14,7 @@ Name / Nom | Type / Type       | Default / Défaut | Description
 `arg.height` | Number | 0 | Height of the emitter / Hauteur de l'émetteur
 `arg.particles` | Object | - | See the second table / Voir le second tableau
 
-Parameters of `arg.particles`
+Parameters of `arg.particles`. / Paramètres de `arg.particles`.
 
 Name / Nom | Type / Type       | Default / Défaut | Description
 ---------- | ----------------- | ---------------- | -----------
