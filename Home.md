@@ -1,2 +1,1 @@
-KuspiJS is a Javascript Game Engine libraries
-
+KuspiJS is a Javascript Game Engine library
