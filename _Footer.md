@@ -1,1 +1,1 @@
-KuspiJS, created for Frenchy Studio by Xavier "Revax16"
+KuspiJS, created by Xavier Hamel
